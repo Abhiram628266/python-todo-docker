@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Todo App</title>
+  <style>
+    body { font-family: Arial; max-width: 500px; margin: 50px auto; }
+    input { padding: 8px; width: 70%; }
+    button { padding: 8px 16px; background: #4CAF50; color: white; border: none; cursor: pointer; }
+    li { margin: 10px 0; font-size: 18px; }
+    a { margin-left: 10px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>📝 My Todo List</h1>
+  <form action="/add" method="post">
+    <input name="task" placeholder="Enter a new task..." required>
+    <button type="submit">Add Task</button>
+  </form>
+  <ul>
+    {% for i in range(tasks|length) %}
+      <li>
+        <span style="text-decoration: {{ 'line-through' if tasks[i].done else 'none' }}">
+          {{ tasks[i].text }}
+        </span>
+        <a href="/complete/{{ i }}">✅</a>
+        <a href="/delete/{{ i }}">🗑️</a>
+      </li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
